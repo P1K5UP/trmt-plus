@@ -1,4 +1,4 @@
-# Build TRMT Plus for Minecraft 26.4 on every branch update and pull request.
+# Build the vanilla TRMT 26.4 Fabric port.
 name: build
 
 on:
@@ -26,13 +26,13 @@ jobs:
           distribution: 'microsoft'
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
-      - name: Build mod with diagnostic stack trace
+      - name: Build vanilla TRMT port with diagnostic stack trace
         run: ./gradlew --no-daemon clean build --stacktrace
       - name: Upload downloadable JAR
         uses: actions/upload-artifact@v4
         with:
-          name: TRMT-Plus-Minecraft-26.4
-          path: build/libs/trmt-0.6-26.4-fabric.jar
+          name: TRMT-26.4-Fabric-Port
+          path: build/libs/trmt-0.6-26.4-fabric-port.jar
           if-no-files-found: error
           retention-days: 30
 
@@ -46,11 +46,11 @@ jobs:
       - name: Download built JAR
         uses: actions/download-artifact@v4
         with:
-          name: TRMT-Plus-Minecraft-26.4
+          name: TRMT-26.4-Fabric-Port
           path: release-assets
-      - name: Publish prerelease
+      - name: Publish vanilla port release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: release-assets/trmt-0.6-26.4-fabric.jar
-          prerelease: true
+          files: release-assets/trmt-0.6-26.4-fabric-port.jar
+          prerelease: false
