@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "trmt",
 	"version": "${version}",
-	"name": "TRMT Plus",
-	"description": "A community-maintained modification of The Roads More Travelled, porting existing features to newer Minecraft versions and adding new features.",
+	"name": "The Roads More Travelled",
+	"description": "The original The Roads More Travelled mod by milkucha, ported to Minecraft 26.4 on Fabric.",
 	"authors": [
 		"milkucha"
 	],
 	"contact": {
 		"homepage": "https://github.com/milkucha/trmt",
-		"sources": "https://github.com/P1K5UP/trmt-plus"
+		"sources": "https://github.com/P1K5UP/trmt-plus/tree/26.4-fabric-port"
 	},
 	"license": "CC-BY-NC-4.0",
 	"icon": "assets/trmt/icon.png",
