@@ -1,5 +1,7 @@
 package milkucha.trmt.mixin;
 
+import milkucha.trmt.TRMT;
+
 import milkucha.trmt.TRMTBlocks;
 import milkucha.trmt.TRMTConfig;
 import milkucha.trmt.TRMTEffects;
@@ -123,7 +125,8 @@ public class ServerPlayerEntityMixin implements PathBuffHolder {
         //   dirt ────────► eroded_dirt (s1→s3) ──► eroded_coarse_dirt (final)
         // Apply player erosion multiplier; mounted players get an additional configurable boost.
         float mult = TRMTConfig.get().erosionMultipliers.player
-                * (mounted ? TRMTConfig.get().erosionMultipliers.mounted : 1.0f);
+                * (mounted ? TRMTConfig.get().erosionMultipliers.mounted : 1.0f)
+                * TRMT.TEST_EROSION_MULTIPLIER;
 
         ErosionMapManager manager = ErosionMapManager.get(world);
         long gameTime = world.getGameTime();
