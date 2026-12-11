@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "trmt",
 	"version": "${version}",
-	"name": "TRMT",
-	"description": "An erosion mod for Minecraft",
+	"name": "TRMT Plus",
+	"description": "A community-maintained modification of The Roads More Travelled, porting existing features to newer Minecraft versions and adding new features.",
 	"authors": [
 		"milkucha"
 	],
 	"contact": {
 		"homepage": "https://github.com/milkucha/trmt",
-		"sources": "https://github.com/milkucha/trmt"
+		"sources": "https://github.com/P1K5UP/trmt-plus"
 	},
 	"license": "CC-BY-NC-4.0",
 	"icon": "assets/trmt/icon.png",
