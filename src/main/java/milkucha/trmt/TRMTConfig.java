@@ -333,7 +333,8 @@ public final class TRMTConfig {
                 // Integer setting (e.g. an integer-valued setting): Gson would reject 2.5 and fail the whole file, so only integral values pass.
                 return x >= 0 && x <= Integer.MAX_VALUE && x == Math.rint(x);
             }
-            return x >= 0 && x <= Float.MAX_VALUE && !(key.equals("dropChance") && x > 1);
+            return x >= 0 && x <= Float.MAX_VALUE
+                    && !((key.equals("dropChance") || key.equals("recoveryVegetationChance")) && x > 1);
         }
         return true;
     }
