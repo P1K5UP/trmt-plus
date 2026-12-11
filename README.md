@@ -8,6 +8,10 @@
 
 This beta branch is focused on getting the existing mod running on Minecraft 26.4. It does not aim to introduce new gameplay features. The planned additions for more terrain types and abandoned-road progression are intentionally out of scope for this port.
 
+## About TMRT Plus
+
+TMRT Plus is intended to build on the original project by adding optional features over time and by maintaining compatibility ports for newer Minecraft versions when the original project has not yet been updated for them. Any additions or ports are meant to complement the original work, not replace it. The original project remains the source of the mod's existing design and features; please support [milkucha's original repository](https://github.com/milkucha/trmt).
+
 ---
 
 A dynamic terrain mod that adds a gradual erosion system to the game, slowly transforming the routes you travel more often through into beautiful and realistic (yet still vanilla-friendly!) looking paths. Make your world feel more immersive by etching the story of your explorations onto the landscape.
