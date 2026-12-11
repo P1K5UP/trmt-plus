@@ -136,7 +136,7 @@ public class TRMT implements ModInitializer {
 										ctx.getSource().sendSuccess(() -> Component.literal(
 												"[TRMT] Test erosion boost disabled; normal erosion speed restored."), true);
 										return 1;
-									}))))
+									})))
 						.then(Commands.literal("reload-config")
 								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
 								.executes(ctx -> {
@@ -219,7 +219,7 @@ public class TRMT implements ModInitializer {
 												"[TRMT] Eroded chunks: 0 chunk(s) total."), false);
 									}
 									return 1;
-								})));
+								}))));
 
 		LOGGER.info("[TRMT] Initialized.");
 	}
