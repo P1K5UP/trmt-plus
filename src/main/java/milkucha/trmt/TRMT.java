@@ -20,6 +20,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
+import com.mojang.brigadier.arguments.FloatArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -37,6 +38,8 @@ import java.util.Set;
 public class TRMT implements ModInitializer {
 	public static final String MOD_ID = "trmt";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	/** Temporary, server-wide testing boost. 1.0 means normal erosion. */
+	public static volatile float TEST_EROSION_MULTIPLIER = 1.0f;
 
 	@Override
 	public void onInitialize() {
@@ -86,7 +89,10 @@ public class TRMT implements ModInitializer {
 				ErosionMapManager.setHudEnabled(context.player(), payload.enabled()));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
 				ErosionMapManager.setHudEnabled(handler.player, false));
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> ErosionMapManager.reset());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			ErosionMapManager.reset();
+			TEST_EROSION_MULTIPLIER = 1.0f;
+		});
 		// /trmt convert-to-vanilla runs a few ms per tick; a server stop ends the run and releases its tickets.
 		ServerTickEvents.END_SERVER_TICK.register(VanillaConversion::onServerTick);
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> VanillaConversion.onServerStopping());
@@ -108,6 +114,29 @@ public class TRMT implements ModInitializer {
 							}
 							return 1;
 						})
+						.then(Commands.literal("test-erosion")
+								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+								.executes(ctx -> {
+									ctx.getSource().sendSuccess(() -> Component.literal(
+											"[TRMT] Test erosion boost: " + TEST_EROSION_MULTIPLIER
+											+ "x. Use /trmt test-erosion <1-100> to change it, or /trmt test-erosion off to restore normal speed."), false);
+									return 1;
+								})
+								.then(Commands.argument("multiplier", FloatArgumentType.floatArg(1.0f, 100.0f))
+									.executes(ctx -> {
+										TEST_EROSION_MULTIPLIER = FloatArgumentType.getFloat(ctx, "multiplier");
+										float value = TEST_EROSION_MULTIPLIER;
+										ctx.getSource().sendSuccess(() -> Component.literal(
+												"[TRMT] Test erosion boost set to " + value + "x. Walk over blocks to build erosion faster."), true);
+										return 1;
+									}))
+								.then(Commands.literal("off")
+									.executes(ctx -> {
+										TEST_EROSION_MULTIPLIER = 1.0f;
+										ctx.getSource().sendSuccess(() -> Component.literal(
+												"[TRMT] Test erosion boost disabled; normal erosion speed restored."), true);
+										return 1;
+									}))))
 						.then(Commands.literal("reload-config")
 								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
 								.executes(ctx -> {
