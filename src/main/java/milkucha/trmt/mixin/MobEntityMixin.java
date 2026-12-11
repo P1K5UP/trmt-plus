@@ -1,5 +1,7 @@
 package milkucha.trmt.mixin;
 
+import milkucha.trmt.TRMT;
+
 import milkucha.trmt.TRMTBlocks;
 import milkucha.trmt.TRMTConfig;
 import milkucha.trmt.TRMTEffects;
@@ -74,7 +76,7 @@ public class MobEntityMixin {
         if (sameColumn && !landedFromJump) return;
 
         TRMTConfig.Multipliers m = TRMTConfig.get().erosionMultipliers;
-        float mult = m.player * (leashed ? m.leash : m.freeRoaming);
+        float mult = m.player * (leashed ? m.leash : m.freeRoaming) * TRMT.TEST_EROSION_MULTIPLIER;
 
         ErosionMapManager manager = ErosionMapManager.get(world);
         long gameTime = world.getGameTime();
