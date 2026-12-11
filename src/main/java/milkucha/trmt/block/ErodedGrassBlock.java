@@ -6,6 +6,7 @@ import milkucha.trmt.erosion.BlockThresholds;
 import milkucha.trmt.erosion.ChunkErosionMap;
 import milkucha.trmt.erosion.ErosionEntry;
 import milkucha.trmt.erosion.ErosionMapManager;
+import milkucha.trmt.erosion.RecoveryVegetation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -127,9 +128,7 @@ public class ErodedGrassBlock extends Block {
             world.setBlock(pos, state.setValue(STAGE, blockStage - 1), Block.UPDATE_ALL);
             manager.removeEntry(pos);
             manager.writeCooldownEntry(pos, TRMTBlocks.ERODED_GRASS_BLOCK, newCooldownTime);
-            if (random.nextFloat() < 0.05f && world.getBlockState(pos.above()).isAir()) {
-                world.setBlock(pos.above(), Blocks.SHORT_GRASS.defaultBlockState(), Block.UPDATE_ALL);
-            }
+            RecoveryVegetation.tryRegrow(world, pos, random);
         } else {
             // Stage 0 → revert to vanilla grass_block (snowy if still under snow).
             world.setBlock(pos, grassStateFor(world, pos), Block.UPDATE_ALL);
