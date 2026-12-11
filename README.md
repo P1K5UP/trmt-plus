@@ -2,7 +2,13 @@
   <img src="https://cdn.modrinth.com/data/cached_images/177c11b808636328e9360ff476341a49e7af3167.png" alt="TRMT cover">
 </p>
 
-# The Roads More Travelled [TRMT]
+# The Roads More Travelled — 26.4 Fabric Beta
+
+**This repository is an unofficial compatibility modification of [The Roads More Travelled](https://github.com/milkucha/trmt), originally created by milkucha.** It exists to adapt the original project for Minecraft 26.4 on Fabric. It is not a replacement, continuation, or attempt to supersede the original project; all credit for the original mod, its ideas, design, and existing features belongs to milkucha. Please visit and support the [original project](https://github.com/milkucha/trmt).
+
+This beta branch is focused on getting the existing mod running on Minecraft 26.4. It does not aim to introduce new gameplay features. The planned additions for more terrain types and abandoned-road progression are intentionally out of scope for this port.
+
+---
 
 A dynamic terrain mod that adds a gradual erosion system to the game, slowly transforming the routes you travel more often through into beautiful and realistic (yet still vanilla-friendly!) looking paths. Make your world feel more immersive by etching the story of your explorations onto the landscape.
 
