@@ -186,6 +186,11 @@ public final class TRMTConfig {
      */
     public float entryExpiryDays = 5f;
 
+    /** Chance to regrow short grass after a natural recovery stage (0–1). */
+    public float recoveryVegetationChance = 0.05f;
+    /** Prefer regrowth on the exposed edge of an eroded trail rather than its centre. */
+    public boolean recoveryVegetationEdgeBias = true;
+
     // ── singleton ──────────────────────────────────────────────────────────
     private static TRMTConfig instance = new TRMTConfig();
 
