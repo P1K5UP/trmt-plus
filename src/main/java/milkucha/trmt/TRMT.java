@@ -106,7 +106,7 @@ public class TRMT implements ModInitializer {
 						.executes(ctx -> {
 							if (ctx.getSource().permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
 								ctx.getSource().sendSuccess(() -> Component.literal(
-										"[TRMT] Commands: /trmt reload-config, /trmt convert-to-vanilla [quick], /trmt eroded-chunks"), false);
+										"[TRMT] Commands: /trmt reload-config, /trmt convert-to-vanilla [quick], /trmt eroded-chunks, /trmt test-erosion <1-100|off>"), false);
 							} else {
 								ctx.getSource().sendSuccess(() -> Component.literal(
 										"[TRMT] The /trmt commands need operator permission (cheats). In singleplayer, enable cheats "
@@ -219,7 +219,7 @@ public class TRMT implements ModInitializer {
 												"[TRMT] Eroded chunks: 0 chunk(s) total."), false);
 									}
 									return 1;
-								}))));
+								})));
 
 		LOGGER.info("[TRMT] Initialized.");
 	}
