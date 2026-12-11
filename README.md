@@ -1,88 +1,84 @@
-# TRMT Plus
+# The Roads More Travelled — community fork
 
-**A living-paths mod for Minecraft 26.4 (Fabric).**
+An unofficial community-maintained fork of **[The Roads More Travelled](https://github.com/milkucha/trmt)** by **milkucha**.
 
-TRMT Plus brings gradual, player-shaped terrain change to your world. Repeated travel wears paths into the landscape; quieter areas recover over time. The goal is to make exploration leave a subtle, persistent mark without turning the world into a heavily modified terrain-generation experience.
+This repository takes a different approach to maintaining and extending the original mod: keeping its existing mechanics working on newer Minecraft versions, while exploring optional additions that build on its original idea. It is not a new, unrelated mod, and it is not an official project or release from the original author.
 
-This repository is a community-maintained fork and compatibility port of [The Roads More Travelled](https://github.com/milkucha/trmt) by **milkucha**. The original project created the concept, core mechanics, and existing feature set. TRMT Plus maintains that work for newer Minecraft versions and may develop additional, clearly documented features alongside it. It is not the original author's project or an official release.
+The original project and its creator remain the source of the mod's identity, design, and established features. This fork exists to offer an alternative development path for players who want newer-version support and are interested in further additions.
 
-## What the mod does
+## About the original mod
 
-- **Footstep-driven erosion:** repeated steps gradually wear eligible grass, dirt, sand, snow, leaves, and vegetation.
-- **Natural-looking paths:** erosion progresses through stages, with neighbouring blocks receiving a smaller share of the wear.
-- **Terrain recovery:** eligible worn grass, dirt, and sand gradually recover when left alone.
-- **A reason to use your paths:** sufficiently worn paths can provide a configurable movement-speed bonus.
-- **Ways to restore the landscape:** bonemeal and a brush can reverse erosion on supported blocks.
-- **A lighter footprint:** the Potion of Lightness temporarily prevents the player from contributing to erosion.
-- **World and server support:** erosion is tracked per dimension and synchronized for multiplayer. Install the mod on both the server and connecting clients.
+The Roads More Travelled makes the landscape respond to how players and certain entities move through it. Repeated travel gradually wears eligible blocks into paths; areas that are no longer used can recover over time. Its existing systems include staged erosion, terrain recovery, path-related movement bonuses, ways to restore worn blocks, configurable behaviour, and multiplayer support.
 
-The exact block behaviour, thresholds, recovery timers, mob participation, and path-speed settings are configurable.
+For the original project, its releases, and its development history, visit [milkucha/trmt](https://github.com/milkucha/trmt).
 
-## Compatibility
+## This fork
 
-| Component | Supported version |
+The active branch currently targets:
+
+| Component | Version |
 |---|---|
 | Minecraft | 26.4 |
-| Mod loader | Fabric |
+| Loader | Fabric |
 | Java | 25 or newer |
 | Fabric Loader | 0.20.1 or newer |
 | Fabric API | 0.169.3+26.4 |
 
-This branch currently targets **Fabric on Minecraft 26.4**. Other game versions and mod loaders are not promised by this branch. Use the original project for its own supported builds and release information.
+This is a compatibility and development branch, not a promise of support for other game versions or mod loaders. The fork may diverge from upstream as compatibility fixes and additional features are developed.
 
 ## Installation
 
 1. Install Minecraft 26.4 with Fabric Loader.
 2. Install a matching Fabric API build.
-3. Put the TRMT Plus JAR in your `mods` folder.
-4. For multiplayer, install the same TRMT Plus version on the server and every client.
-5. Launch once. The mod creates `config/trmt.json` with the available settings.
+3. Place the fork's JAR in your `mods` folder.
+4. For multiplayer, install the same build on the server and connecting clients.
+5. Launch once to generate `config/trmt.json`.
 
-Back up a world before testing unfamiliar builds or removing the mod. If you want to remove TRMT Plus while preserving the world, use the conversion command below first.
+Back up important worlds before testing development builds or removing the mod. To remove the fork while keeping a world, use its conversion command to replace the fork's custom blocks with vanilla equivalents first.
 
 ## Configuration and commands
 
-Most tuning lives in `config/trmt.json`. It includes erosion toggles and multipliers, per-block erosion thresholds, recovery timing, permanent stages, vegetation and mob lists, and path-speed settings. The file is generated with defaults on first launch; edit it carefully and use the reload command to apply changes.
+Most existing behaviour is configurable in `config/trmt.json`. The file includes erosion toggles and multipliers, thresholds, recovery timing, permanent stages, vegetation and mob lists, and path-speed settings. It is generated on first launch. Use `/trmt reload-config` after editing it.
 
 Operator commands:
 
 | Command | Purpose |
 |---|---|
-| `/trmt` | Show the available command help |
-| `/trmt reload-config` | Reload the configuration |
-| `/trmt eroded-chunks` | Report chunks containing saved erosion data |
-| `/trmt convert-to-vanilla` | Preview conversion of TRMT blocks back to vanilla blocks |
-| `/trmt convert-to-vanilla confirm` | Confirm the full conversion |
-| `/trmt convert-to-vanilla quick` | Preview a faster conversion using chunks with stored erosion data |
-| `/trmt convert-to-vanilla quick confirm` | Confirm the quick conversion |
+| `/trmt` | Show command help |
+| `/trmt reload-config` | Reload configuration |
+| `/trmt eroded-chunks` | Report chunks with saved erosion data |
+| `/trmt convert-to-vanilla` | Preview conversion of custom blocks |
+| `/trmt convert-to-vanilla confirm` | Confirm full conversion |
+| `/trmt convert-to-vanilla quick` | Preview conversion of chunks with saved erosion data |
+| `/trmt convert-to-vanilla quick confirm` | Confirm quick conversion |
 | `/trmt convert-to-vanilla cancel` | Cancel a running conversion |
 | `/trmt test-erosion` | Show the temporary erosion test multiplier |
-| `/trmt test-erosion <1-100>` | Temporarily increase erosion accumulation |
+| `/trmt test-erosion <1-100>` | Increase erosion accumulation for testing |
 | `/trmt test-erosion off` | Restore normal erosion speed |
 
-The erosion test multiplier is server-wide, temporary, and resets when the server stops. It speeds up progress accumulation; it does not skip stages or change thresholds. Use it in a test world or make a backup first.
+The test multiplier is server-wide and temporary; it resets when the server stops. It speeds up progress accumulation without skipping stages or changing thresholds.
 
-The conversion command changes world blocks and cannot be undone. Make a backup before confirming it. The quick mode is faster because it only visits chunks with recorded erosion data, but it can miss blocks that have no stored entry.
+Conversion changes world blocks and cannot be undone. Back up the world before confirming. Quick conversion only visits chunks with saved erosion data, so it may not find custom blocks placed without corresponding data.
 
-The debug HUD can be toggled with `/trmt-hud`; it is a client-side development aid.
+Toggle the client-side development HUD with `/trmt-hud`.
 
-## Development status
+## Development and feedback
 
-The `26.4-fabric-beta` branch is the active compatibility and development branch. CI builds the mod on branch updates and pull requests. A successful CI build confirms compilation and packaging, not that every gameplay path has been tested in a live world.
+The `26.4-fabric-beta` branch is the active branch for this Minecraft version. Automated builds check compilation and packaging; they do not replace testing in a real world or dedicated server.
 
-When reporting a problem, include:
-- Minecraft, Fabric Loader, Fabric API, and TRMT Plus versions;
-- whether the issue occurs in singleplayer or on a dedicated server;
+When reporting an issue, include:
+- Minecraft, Fabric Loader, Fabric API, and fork build versions;
+- singleplayer or dedicated-server context;
 - the relevant `latest.log` or crash report;
-- steps to reproduce it, ideally in a copy of the world.
+- clear reproduction steps, preferably using a copy of the world.
 
-Feature ideas are exploratory until they are explicitly moved into development. The priority is to keep the existing erosion and recovery systems reliable before expanding their scope.
+Ideas for additional mechanics are proposals until they are implemented and documented. Compatibility fixes and reliability of the original systems remain important priorities.
 
-## Credits and licensing
+## Credit and license
 
-TRMT Plus is based on [The Roads More Travelled](https://github.com/milkucha/trmt), created by **milkucha**. Credit for the original design, mechanics, and pre-existing features belongs to the original author. Please visit the original project and follow its updates.
+**The Roads More Travelled was created by milkucha.** The original design, established mechanics, and pre-existing code belong to the original project and its creator. This repository is an unofficial fork with modifications; it is not endorsed by or affiliated with the original author.
 
-This fork's source includes original project code. The upstream project is distributed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**; see the upstream [LICENSE](https://github.com/milkucha/trmt/blob/main/LICENSE) and the license notice in this repository before reusing or redistributing code. Changes made in this fork should be identified as modifications and must not be presented as the original author's work.
+This fork contains adapted material from the original project and follows the upstream **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license. See the [license in this repository](LICENSE) and the [original project](https://github.com/milkucha/trmt). Changes should be identified as modifications, and attribution to milkucha should be retained.
 
-- Fork and current development: [P1K5UP/trmt-plus](https://github.com/P1K5UP/trmt-plus)
-- Original project: [milkucha/trmt](https://github.com/milkucha/trmt)
+- Original mod: [The Roads More Travelled — milkucha/trmt](https://github.com/milkucha/trmt)
+- This community fork: [P1K5UP/trmt-plus](https://github.com/P1K5UP/trmt-plus)
