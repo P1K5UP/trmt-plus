@@ -193,6 +193,17 @@ The current default values are the ones that felt the best for me so far, but of
 }
 ```
 
+## Testing erosion
+
+For development and world testing, operators can temporarily increase how quickly footsteps accumulate erosion:
+
+- `/trmt test-erosion` — show the current test multiplier.
+- `/trmt test-erosion 10` — set erosion accumulation to 10× its normal rate.
+- `/trmt test-erosion 100` — use the maximum 100× boost.
+- `/trmt test-erosion off` — restore normal erosion speed.
+
+The multiplier applies to player and eligible mob footsteps, including their neighbouring-block and snow-spread contributions. It changes how quickly erosion progress accumulates; it does not skip erosion stages or change the configured thresholds. It is temporary, server-wide, operator-only, and resets to 1× when the server stops. Use it carefully in worlds you want to keep, since it can wear paths and trample vegetation much faster than usual.
+
 ## Commands
 
 All `/trmt` commands need operator rights (in singleplayer, cheats on or Open to LAN with Allow Cheats).
