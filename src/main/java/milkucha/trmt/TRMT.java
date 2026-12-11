@@ -1,6 +1,7 @@
 package milkucha.trmt;
 
 import milkucha.trmt.erosion.ErosionMapManager;
+import milkucha.trmt.erosion.ErosionEntry;
 import milkucha.trmt.erosion.VanillaConversion;
 import milkucha.trmt.network.HudStatePayload;
 import milkucha.trmt.network.SyncChunkPayload;
@@ -107,7 +108,7 @@ public class TRMT implements ModInitializer {
 						.executes(ctx -> {
 							if (ctx.getSource().permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
 								ctx.getSource().sendSuccess(() -> Component.literal(
-										"[TRMT] Commands: /trmt reload-config, /trmt convert-to-vanilla [quick], /trmt eroded-chunks, /trmt test-erosion <1-100|off>"), false);
+										"[TRMT] Commands: /trmt reload-config, /trmt convert-to-vanilla [quick], /trmt eroded-chunks, /trmt inspect, /trmt test-erosion <1-100|off>"), false);
 							} else {
 								ctx.getSource().sendSuccess(() -> Component.literal(
 										"[TRMT] The /trmt commands need operator permission (cheats). In singleplayer, enable cheats "
@@ -138,6 +139,35 @@ public class TRMT implements ModInitializer {
 												"[TRMT] Test erosion boost disabled; normal erosion speed restored."), true);
 										return 1;
 									})))
+						.then(Commands.literal("inspect")
+								.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+								.executes(ctx -> {
+									ServerPlayer player = ctx.getSource().getPlayerOrException();
+									BlockPos pos = player.blockPosition().below();
+									BlockState blockState = player.level().getBlockState(pos);
+									ErosionMapManager manager = ErosionMapManager.get(player.level());
+									ChunkErosionMap chunkMap = manager.getChunkMap(ChunkPos.containing(pos));
+									ErosionEntry entry = chunkMap != null ? chunkMap.getEntry(pos) : null;
+									ctx.getSource().sendSuccess(() -> Component.literal(
+										"[TRMT] Block below you: " + blockState.getBlock().getName().getString()
+										+ " at " + pos.getX() + " " + pos.getY() + " " + pos.getZ()), false);
+									if (entry == null) {
+									ctx.getSource().sendSuccess(() -> Component.literal(
+										"[TRMT] No erosion entry is currently stored for this block."), false);
+									return 1;
+									}
+									float progress = entry.getThreshold() > 0f
+										? Math.min(100f, entry.getWalkedOnCount() / entry.getThreshold() * 100f) : 0f;
+									long age = Math.max(0L, player.level().getGameTime() - entry.getLastTouchedGameTime());
+									int stage = entry.getErosionStage();
+									ctx.getSource().sendSuccess(() -> Component.literal(
+										"[TRMT] Tracked as: " + entry.getTrackedBlock().getName().getString()
+										+ " | stage: " + stage
+										+ " | progress: " + String.format(java.util.Locale.ROOT, "%.1f%%", progress)
+										+ " (" + entry.getWalkedOnCount() + "/" + entry.getThreshold() + ")"
+										+ " | last touched: " + age + " ticks ago"), false);
+									return 1;
+								}))
 						.then(Commands.literal("reload-config")
 								.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 								.executes(ctx -> {
