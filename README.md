@@ -1,4 +1,4 @@
-# The Roads More Travelled — community fork
+# The Roads More Travelled Plus
 
 An unofficial community-maintained fork of **[The Roads More Travelled](https://github.com/milkucha/trmt)** by **milkucha**.
 
