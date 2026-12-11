@@ -26,6 +26,15 @@ The active branch currently targets:
 
 This is a compatibility and development branch, not a promise of support for other game versions or mod loaders. The fork may diverge from upstream as compatibility fixes and additional features are developed.
 
+## Development and release paths
+
+This repository maintains two separate development and release paths for each supported Minecraft version:
+
+- **Vanilla TRMT port** — `<version>-<modloader>-port` (for example, `0.6-26.4-fabric-port`). This path preserves the original TRMT experience while porting it to the target version.
+- **TRMTPlus** — `<version>-<modloader>` (for example, `0.6-26.4-fabric`). This path is the unofficial community fork for additional development and features.
+
+The branches, builds, and releases are kept separate: `26.4-fabric-port` for the vanilla port and `26.4-fabric-beta` for TRMTPlus development.
+
 ## Installation
 
 1. Install Minecraft 26.4 with Fabric Loader.
