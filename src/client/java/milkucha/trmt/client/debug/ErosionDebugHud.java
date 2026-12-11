@@ -12,13 +12,12 @@ import milkucha.trmt.path.PathSpeedBuff;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -97,7 +96,7 @@ public class ErosionDebugHud {
         }
     }
 
-    private static void extractRenderState(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+    private static void extractRenderState(GuiGraphicsExtractor context) {
         if (!TRMTClientConfig.get().debugHud) return;
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null) return;
@@ -249,7 +248,7 @@ public class ErosionDebugHud {
         } else {
             color = 0xFFFFFFFF;
         }
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, materialInfo.sprite(), x, y, CELL, CELL, color);
+        context.blitSprite(GuiPipeline.TEXTURED, materialInfo.sprite(), x, y, CELL, CELL, color);
     }
 
     private static final Direction[] HORIZONTALS = {
