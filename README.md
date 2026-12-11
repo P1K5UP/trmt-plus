@@ -1,329 +1,88 @@
-<p align="center">
-  <img src="https://cdn.modrinth.com/data/cached_images/177c11b808636328e9360ff476341a49e7af3167.png" alt="TRMT cover">
-</p>
+# TRMT Plus
 
-# The Roads More Travelled — 26.4 Fabric Beta
+**A living-paths mod for Minecraft 26.4 (Fabric).**
 
-**This repository is an unofficial compatibility modification of [The Roads More Travelled](https://github.com/milkucha/trmt), originally created by milkucha.** It exists to adapt the original project for Minecraft 26.4 on Fabric. It is not a replacement, continuation, or attempt to supersede the original project; all credit for the original mod, its ideas, design, and existing features belongs to milkucha. Please visit and support the [original project](https://github.com/milkucha/trmt).
+TRMT Plus brings gradual, player-shaped terrain change to your world. Repeated travel wears paths into the landscape; quieter areas recover over time. The goal is to make exploration leave a subtle, persistent mark without turning the world into a heavily modified terrain-generation experience.
 
-This beta branch is focused on getting the existing mod running on Minecraft 26.4. It also aims to add new fitting features to the mod, making it a more unique and pleasant experience.
+This repository is a community-maintained fork and compatibility port of [The Roads More Travelled](https://github.com/milkucha/trmt) by **milkucha**. The original project created the concept, core mechanics, and existing feature set. TRMT Plus maintains that work for newer Minecraft versions and may develop additional, clearly documented features alongside it. It is not the original author's project or an official release.
 
-## About TMRT Plus
+## What the mod does
 
-TMRT Plus is intended to build on the original project by adding optional features over time and by maintaining compatibility ports for newer Minecraft versions when the original project has not yet been updated for them. Any additions or ports are meant to complement the original work, not replace it. The original project remains the source of the mod's existing design and features; please support [milkucha's original repository](https://github.com/milkucha/trmt).
+- **Footstep-driven erosion:** repeated steps gradually wear eligible grass, dirt, sand, snow, leaves, and vegetation.
+- **Natural-looking paths:** erosion progresses through stages, with neighbouring blocks receiving a smaller share of the wear.
+- **Terrain recovery:** eligible worn grass, dirt, and sand gradually recover when left alone.
+- **A reason to use your paths:** sufficiently worn paths can provide a configurable movement-speed bonus.
+- **Ways to restore the landscape:** bonemeal and a brush can reverse erosion on supported blocks.
+- **A lighter footprint:** the Potion of Lightness temporarily prevents the player from contributing to erosion.
+- **World and server support:** erosion is tracked per dimension and synchronized for multiplayer. Install the mod on both the server and connecting clients.
 
----
-
-A dynamic terrain mod that adds a gradual erosion system to the game, slowly transforming the routes you travel more often through into beautiful and realistic (yet still vanilla-friendly!) looking paths. Make your world feel more immersive by etching the story of your explorations onto the landscape.
-
-## Features
-
-- 5 **Eroded Grass** and 4 **Eroded Dirt** Variants
-- 5 **Eroded Sand** Variants
-- **Snow Erosion**
-- **Speed Buff on Eroded Paths**. Walking on a 2-block wide eroded path gives +8 / +16 / +25% speed, depending on how worn the path is.
-- **Bonemeal and Brush Recovery**. Selectively de-erode blocks by applying bonemeal to or using the brush on them. Bonemeal recovers grass and dirt, brush recovers sand. Covers a 3x3 area.
-- **Potion of Lightness**. Want to leave no trace? Mix yourself a potion with some nether wart and feathers to temporarily suspend erosion!
-- **Multiplayer supported**. Needs the mod in both server and client.
-
-## Logic
-- Grass blocks, dirt blocks, sand blocks, snow layers and blocks, leaves blocks and vegetation accumulate an erosion index every time they are stepped on. Neighbouring blocks accumulate a fraction of this index as well.
-- Upon reaching a threshold, each one of these blocks transforms into their eroded variant progressing through different stages of erosion until reaching a final stage. Snow layers, leaves blocks and vegetation are trampled when reaching their threshold.
-- Erosion thresholds are randomly determined by configurable ranges assigned to each block type, making erosion happen in a more organic, less deterministic way.
-- Erosion can be triggered by players, players on mounts, mobs on leashes or whitelisted freeroaming (adult) mobs. The strength of the erosion is controlled by a configurable multiplier. By default, players on mounts erode terrain 2.0 times faster than players on foot.
-- Eroded blocks that have not been walked on for a long time gradually revert to previous stages of erosion, simulating terrain recovery. The amount of time that has to pass before an unstepped block reverts to a previous erosion stage is controlled by a configurable de-erosion timeout window (measured in Minecraft days). Snow, leaves and vegetation do not recover in this way.
-- Toggles for erosion and de-erosion of blocks, erosion multipliers and de-erosion timeout windows, erosion thresholds, erodable vegetation list, and whitelisted freeroaming mobs can all be modified via the config file.
-
-## Parameters
-These are the parameters that govern the mod's logic and which can be tweaked to taste in the config file. 
-
-- _**erosion and deErosion**_. Toggles to enable/disable erosion and de-erosion for different block types. Disabling erosion for block types that have been eroded doesn't make them disappear, it simply makes them stop eroding/de-eroding.
-- _**erosionMultipliers**_. Amount of erosion that accumulates when players step on blocks. *mounted*, *leash* and *freeRoaming* multiply *player* baseline. 
-- _**pathSpeedBuff**_. Toggles speed buff and *tierPercent* determines speed increase percentage for different tiers of path wear. *tierMinDepth* controls how deep a path needs to be to jump a tier. *pathBlocks* toggles speed buff for specific eroded blocks.
-- _**erosionThresholds**_. Thresholds at which different block types transform into their next stage of erosion, determined at random for each block within a min-max range.
-- _**erodableVegetation**_. Whitelist including all blocks that are considered vegetation and thus subjected to trampling.
-- _**erosionMobWhitelist**_. Mobs whitelisted cause erosion, they need to be written as "namespace:name". Modded mobs should work so long as they're built on Minecraft's mob class. Use sparingly: lots of wandering mobs means lots of erosion data to track.
-- _**revertAlwaysBlocks and revertNeverBlocks**_. List for modded blocks that revert (or not) eroded blocks to their vanilla variants when placed on top of them. Does not apply to eroded sand.
-- _**deErosionTimeoutDays**_. Length of time (in Minecraft days) it takes for each block type since the last time they were stepped on to start reverting to a previous erosion stage.
-- _**permanentStages**_. Toggle for locking in erosion stages. Stages marked permanent will not erode or de-erode on their own any further.
-- _**entryExpiryDays**_. Amount of time before a vanilla block that's been stepped on but hasn't eroded yet clears its erosion entry.
-- _**debugHud**_. Toggles debug HUD, mainly useful for devs. Client side config.
-- _**mipmapFix**_. Toggles experimental fix to remove shimmering in distant eroded grass blocks. Off by default. Client side config.
-
-## Config Defaults
-The current default values are the ones that felt the best for me so far, but of course you may find some that work best for your own experience. With these, walking the same path 2 to 4 times is enough to wear it down lightly, but it will take continuous repetition to consolidate it. Left alone, lightly worn spots fade within 2 to 5 Minecraft days, while a fully worn coarse dirt path can take more than 2 Minecraft months to grow back to grass.
-
-#### Sample trmt.json 1.20.1
-```json
-{
-  "erosion": {
-    "grassEnabled": true,
-    "dirtEnabled": true,
-    "sandEnabled": true,
-    "leavesEnabled": true,
-    "vegetationEnabled": true,
-    "snowEnabled": true
-  },
-  "deErosion": {
-    "grassEnabled": true,
-    "dirtEnabled": true,
-    "sandEnabled": true
-  },
-  "erosionMultipliers": {
-    "player": 0.5,
-    "mounted": 2.0,
-    "leash": 1.5,
-    "freeRoaming": 1.0
-  },
-  "pathSpeedBuff": {
-    "enabled": true,
-    "tier1Percent": 8.0,
-    "tier2Percent": 16.0,
-    "tier3Percent": 25.0,
-    "tier2MinDepth": 1.75,
-    "tier3MinDepth": 2.5,
-    "pathBlocks": {
-      "erodedGrass": true,
-      "erodedDirt": true,
-      "erodedCoarseDirt": true,
-      "erodedSand": true
-    }
-  },
-  "erosionThresholds": {
-    "grass": {
-      "min": 2.0,
-      "max": 4.0
-    },
-    "dirt": {
-      "min": 8.0,
-      "max": 12.0
-    },
-    "coarseDirt": {
-      "min": 12.0,
-      "max": 20.0
-    },
-    "sand": {
-      "min": 1.5,
-      "max": 3.0
-    },
-    "leaves": {
-      "dropChance": 0.1,
-      "min": 2.0,
-      "max": 3.0
-    },
-    "vegetation": {
-      "dropChance": 0.2,
-      "min": 2.0,
-      "max": 3.0
-    },
-    "snow": {
-      "dropChance": 0.0,
-      "min": 0.4,
-      "max": 0.9
-    },
-    "snowBlock": {
-      "min": 0.5,
-      "max": 1.0
-    }
-  },
-  "erodableVegetation": [
-    "minecraft:grass",
-    "minecraft:tall_grass",
-    "minecraft:dandelion",
-    "minecraft:poppy",
-    "minecraft:blue_orchid",
-    "minecraft:allium",
-    "minecraft:azure_bluet",
-    "minecraft:red_tulip",
-    "minecraft:orange_tulip",
-    "minecraft:white_tulip",
-    "minecraft:pink_tulip",
-    "minecraft:oxeye_daisy",
-    "minecraft:cornflower",
-    "minecraft:lily_of_the_valley",
-    "minecraft:sunflower",
-    "minecraft:lilac",
-    "minecraft:rose_bush",
-    "minecraft:peony"
-  ],
-  "revertAlwaysBlocks": [],
-  "revertNeverBlocks": [],
-  "erosionMobWhitelist": [],
-  "deErosionTimeoutDays": {
-    "grass": {
-      "stage1": 5.0,
-      "stage2": 5.0,
-      "stage3": 5.0,
-      "stage4": 5.0,
-      "stage5": 5.0
-    },
-    "dirt": {
-      "erodedDirt": 8.0,
-      "erodedCoarseDirt": 13.0
-    },
-    "sand": {
-      "stage1": 3.0,
-      "stage2": 5.0,
-      "stage3": 8.0,
-      "stage4": 13.0,
-      "stage5": 13.0
-    }
-  },
-  "permanentStages": {
-    "grass": {
-      "stage1": false,
-      "stage2": false,
-      "stage3": false,
-      "stage4": false,
-      "stage5": false
-    },
-    "dirt": {
-      "erodedDirt": false,
-      "erodedCoarseDirt": false
-    },
-    "sand": {
-      "stage1": false,
-      "stage2": false,
-      "stage3": false,
-      "stage4": false,
-      "stage5": false
-    }
-  },
-  "entryExpiryDays": 5.0
-}
-```
-
-## Testing erosion
-
-For development and world testing, operators can temporarily increase how quickly footsteps accumulate erosion:
-
-- `/trmt test-erosion` — show the current test multiplier.
-- `/trmt test-erosion 10` — set erosion accumulation to 10× its normal rate.
-- `/trmt test-erosion 100` — use the maximum 100× boost.
-- `/trmt test-erosion off` — restore normal erosion speed.
-
-The multiplier applies to player and eligible mob footsteps, including their neighbouring-block and snow-spread contributions. It changes how quickly erosion progress accumulates; it does not skip erosion stages or change the configured thresholds. It is temporary, server-wide, operator-only, and resets to 1× when the server stops. Use it carefully in worlds you want to keep, since it can wear paths and trample vegetation much faster than usual.
-
-## Commands
-
-All `/trmt` commands need operator rights (in singleplayer, cheats on or Open to LAN with Allow Cheats).
-
-- **/trmt reload-config**: reloads `trmt.json` without restarting. If the file is broken, the previous settings stay in use.
-- **/trmt convert-to-vanilla**: turns every eroded block in the world back into its vanilla variant. Shows a preview first. Back up first, it can't be undone.
-  - **confirm**: starts the conversion.
-  - **cancel**: stops it; running it again resumes.
-  - **quick**: only visits chunks with erosion data (faster, but can miss some blocks).
-- **/trmt eroded-chunks**: lists how many chunks have erosion data in each dimension, and where the unloaded ones are.
-- **/trmt-hud**: toggles the erosion debug HUD (client-side, no operator rights needed).
-
-
-## Showcase
-[![Watch the video](https://img.youtube.com/vi/OvsNVaFiK1Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=OvsNVaFiK1Y)
-
-<div align="center">
-<img src="https://i.imgur.com/yYnk0Yw.png" alt="eroded grass 1" style="display: block; margin: 0 auto;">
-</div>
-
-<div align="center">
-<img src="https://i.imgur.com/daRhImr.png" alt="eroded grass 2" style="display: block; margin: 0 auto;">
-</div>
-
-<div align="center">
-<img src="https://i.imgur.com/pI4osIF.png" alt="eroded sand 1" style="display: block; margin: 0 auto;">
-</div>
-
-<div align="center">
-<img src="https://i.imgur.com/EKwLRKb.png" alt="eroded sand 2" style="display: block; margin: 0 auto;">
-</div>
-
-<div align="center">
-<img src="https://i.imgur.com/di2rozD.png" alt="eroded snow 1" style="display: block; margin: 0 auto;">
-</div>
-
-<div align="center">
-<img src="https://i.imgur.com/QFuekg6.png" alt="eroded snow 2" style="display: block; margin: 0 auto;">
-</div>
-
-##
-## Recommended Companion Mods
-Due to the erosion logic being essentially subtle but progressively noticeable over time, TRMT works as a nice world building add-on to other terrain generation (Terralith, Tectonic, Biomes O'Plenty, Oh The Biomes You'll Go), exploration (Distant Horizons, Voxy) and nature focused (Serene Seasons) mods.
+The exact block behaviour, thresholds, recovery timers, mob participation, and path-speed settings are configurable.
 
 ## Compatibility
-- Xaero's World Map, JourneyMap and VoxelMap. The roads more travelled are also visible from a bird's eye view!
-- Via Romana. The roads more travelled can also be used to establish fast travel routes.
 
-## FAQ
-_**What versions and mod loaders are you maintaining?**_
-
-| Mod Loader | Version |
+| Component | Supported version |
 |---|---|
-| Fabric | 1.20–1.20.1, 1.21–1.21.1, 1.21.11, 26.1–26.1.2, 26.3 |
-| NeoForge | 1.21.1, 1.21.11, 26.1–26.1.2, 26.3 |
-| Forge | 1.20.1 |
+| Minecraft | 26.4 |
+| Mod loader | Fabric |
+| Java | 25 or newer |
+| Fabric Loader | 0.20.1 or newer |
+| Fabric API | 0.169.3+26.4 |
 
-_**Any plans on porting to other platforms?**_
+This branch currently targets **Fabric on Minecraft 26.4**. Other game versions and mod loaders are not promised by this branch. Use the original project for its own supported builds and release information.
 
-Yes. I'm planning to do a rewrite for Paper and Bedrock, hopefully ready by 2027-Q2 at the latest.
+## Installation
 
-_**What about other versions?**_
+1. Install Minecraft 26.4 with Fabric Loader.
+2. Install a matching Fabric API build.
+3. Put the TRMT Plus JAR in your `mods` folder.
+4. For multiplayer, install the same TRMT Plus version on the server and every client.
+5. Launch once. The mod creates `config/trmt.json` with the available settings.
 
-Not for now, but may still do some backporting if I have the capacities.
+Back up a world before testing unfamiliar builds or removing the mod. If you want to remove TRMT Plus while preserving the world, use the conversion command below first.
 
-_**Is it compatible with other mods that add mounts and vehicles?**_
+## Configuration and commands
 
-In principle yes, as long as they are registered by the game as mounts.
+Most tuning lives in `config/trmt.json`. It includes erosion toggles and multipliers, per-block erosion thresholds, recovery timing, permanent stages, vegetation and mob lists, and path-speed settings. The file is generated with defaults on first launch; edit it carefully and use the reload command to apply changes.
 
-_**What other mod compatibilities are planned?**_
+Operator commands:
 
-For the time being, Create Aeronautics, Countered Terrain Slabs, Countered/Terrain Slabs and TerraFirmaCraft. I might add more to this list. Will post updates on this regard further down the road.
+| Command | Purpose |
+|---|---|
+| `/trmt` | Show the available command help |
+| `/trmt reload-config` | Reload the configuration |
+| `/trmt eroded-chunks` | Report chunks containing saved erosion data |
+| `/trmt convert-to-vanilla` | Preview conversion of TRMT blocks back to vanilla blocks |
+| `/trmt convert-to-vanilla confirm` | Confirm the full conversion |
+| `/trmt convert-to-vanilla quick` | Preview a faster conversion using chunks with stored erosion data |
+| `/trmt convert-to-vanilla quick confirm` | Confirm the quick conversion |
+| `/trmt convert-to-vanilla cancel` | Cancel a running conversion |
+| `/trmt test-erosion` | Show the temporary erosion test multiplier |
+| `/trmt test-erosion <1-100>` | Temporarily increase erosion accumulation |
+| `/trmt test-erosion off` | Restore normal erosion speed |
 
-_**How is this performance-wise?**_
+The erosion test multiplier is server-wide, temporary, and resets when the server stops. It speeds up progress accumulation; it does not skip stages or change thresholds. Use it in a test world or make a backup first.
 
-Fairly cheap. Erosion data is stored sparsely and in a self-cleaning way with reference to the block position, meaning that only blocks that have actually been stepped on are tracked: blocks on their way to eroding, and eroded blocks waiting to de-erode. Progress on a block that never transformed is forgotten after `entryExpiryDays` (5 MC days by default), so stray footsteps don't pile up. The data is saved per dimension in region files, and only the regions that changed get written on autosave. As for how de-erosion works, each eroded block stores a timestamp of when it was last stepped on, which gets compared with the current game time on random ticks; once enough time has passed, the block recovers a stage. This only happens while a chunk is loaded, so it doesn't pose any more of an additional burden on the system than saplings becoming trees normally do (which is negligible).
+The conversion command changes world blocks and cannot be undone. Make a backup before confirming it. The quick mode is faster because it only visits chunks with recorded erosion data, but it can miss blocks that have no stored entry.
 
-_**Can erosion and/or de-erosion be turned-off?**_
+The debug HUD can be toggled with `/trmt-hud`; it is a client-side development aid.
 
-Yes. You can use the erosion and deErosion toggles as well as the permanentStages list to freeze erosion stages on the config.
+## Development status
 
-_**Can I use this in an already generated world?**_
+The `26.4-fabric-beta` branch is the active compatibility and development branch. CI builds the mod on branch updates and pull requests. A successful CI build confirms compilation and packaging, not that every gameplay path has been tested in a live world.
 
-Absolutely.
+When reporting a problem, include:
+- Minecraft, Fabric Loader, Fabric API, and TRMT Plus versions;
+- whether the issue occurs in singleplayer or on a dedicated server;
+- the relevant `latest.log` or crash report;
+- steps to reproduce it, ideally in a copy of the world.
 
-_**What happens to the eroded paths if I uninstall the mod?**_
+Feature ideas are exploratory until they are explicitly moved into development. The priority is to keep the existing erosion and recovery systems reliable before expanding their scope.
 
-Eroded blocks can be safely turned into their vanilla variants by running **/trmt convert-to-vanilla**. Make sure to run this before uninstalling the mod, otherwise the eroded blocks will simply turn into air.
+## Credits and licensing
 
-**WARNING**. Once updating the mod to 0.6, it is not possible to downgrade back to older versions without losing all paths. 
+TRMT Plus is based on [The Roads More Travelled](https://github.com/milkucha/trmt), created by **milkucha**. Credit for the original design, mechanics, and pre-existing features belongs to the original author. Please visit the original project and follow its updates.
 
-## Contributors
-Thanks to everyone who's dedicated time to making this mod better, whether by using it, sharing it, commenting on it or taking part in the Discord community. And last but not least:
+This fork's source includes original project code. The upstream project is distributed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**; see the upstream [LICENSE](https://github.com/milkucha/trmt/blob/main/LICENSE) and the license notice in this repository before reusing or redistributing code. Changes made in this fork should be identified as modifications and must not be presented as the original author's work.
 
-- @DrNukeLear: Discord server manager
-- @kaiserproger: Forge 1.20.1 login-sync fix
-- @EldritchMoon: NeoForge 26.1.2 crash fix
-- @megatocha: localization
-- @kaiguy71: 26.3 porting hints
-- @Vadyanik, @artegoser: early 26.2 Fabric port
-- @Renart-fox: early 26.2 NeoForge port
-- Via Romana (@RasaNovum): path-rule credit.
-
-## Roadmap
-**2027-Q1**
-- Create: Aeronautics compat
-- Countered Terrain Slabs compat
-- Continuity/Fusion compat
-- TerraFirmaCraft compat
-- Compat for other mods
-- Quartz Dust Powder: erosion stage lock item
-- More eroded blocks: red sand, podzol, nether blocks.
-
-
-**2027-Q2** (tentative)
-- Paper rewrite
-- Bedrock rewrite
-- Backports
-
-<br></br>
-_<center>Traveller, there is no road. The road is made by walking.</center>_
-<center>Antonio Machado</center>
-<br></br>
+- Fork and current development: [P1K5UP/trmt-plus](https://github.com/P1K5UP/trmt-plus)
+- Original project: [milkucha/trmt](https://github.com/milkucha/trmt)
