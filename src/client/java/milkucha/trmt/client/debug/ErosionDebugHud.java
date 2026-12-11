@@ -4,7 +4,6 @@ import milkucha.trmt.TRMTBlocks;
 import milkucha.trmt.TRMTConfig;
 import milkucha.trmt.TestLog;
 import milkucha.trmt.block.ErodedGrassBlock;
-import milkucha.trmt.block.ErodedDirtBlock;
 import milkucha.trmt.block.ErodedSandBlock;
 import milkucha.trmt.client.TRMTClientConfig;
 import milkucha.trmt.client.network.ClientErosionCache;
@@ -186,9 +185,13 @@ public class ErosionDebugHud {
                         : "timeout " + effectiveTimeout + "t, due in " + remaining + "t"
                         + (isolated ? " (isolated)" : "")),
                 "Erosion: grass " + cfg.erosion.grassEnabled + " | dirt " + cfg.erosion.dirtEnabled
-                        + " | sand " + cfg.erosion.sandEnabled + " | snow " + cfg.erosion.snowEnabled,
+                        + " | sand " + cfg.erosion.sandEnabled + " | leaves " + cfg.erosion.leavesEnabled
+                        + " | plants " + cfg.erosion.vegetationEnabled + " | snow " + cfg.erosion.snowEnabled,
                 "Recovery toggles: grass " + cfg.deErosion.grassEnabled + " | dirt "
-                        + cfg.deErosion.dirtEnabled + " | sand " + cfg.deErosion.sandEnabled,
+                        + cfg.deErosion.dirtEnabled + " | sand " + cfg.deErosion.sandEnabled
+                        + " | permanent stages " + cfg.permanentStages.grass.stage1 + "/"
+                        + cfg.permanentStages.grass.stage2 + "/" + cfg.permanentStages.grass.stage3
+                        + "/" + cfg.permanentStages.grass.stage4 + "/" + cfg.permanentStages.grass.stage5,
                 "Regrowth: " + String.format(java.util.Locale.ROOT, "%.1f%%", cfg.recoveryVegetationChance * 100f)
                         + " | edge bias " + cfg.recoveryVegetationEdgeBias,
                 "Path sample: " + sample.count() + "/9 density=" + String.format(java.util.Locale.ROOT, "%.2f", density)
@@ -197,7 +200,12 @@ public class ErosionDebugHud {
                         + " | expected tier " + expectedTier + " | actual " + buffPercent + "%"
                         + (riding ? " (mount)" : ""),
                 "Path gates: enter 0.60 / keep 0.45 | tier depth "
-                        + cfg.pathSpeedBuff.tier2MinDepth + " / " + cfg.pathSpeedBuff.tier3MinDepth,
+                        + cfg.pathSpeedBuff.tier2MinDepth + " / " + cfg.pathSpeedBuff.tier3MinDepth
+                        + " | path blocks grass/dirt/coarse/sand "
+                        + cfg.pathSpeedBuff.pathBlocks.erodedGrass + "/"
+                        + cfg.pathSpeedBuff.pathBlocks.erodedDirt + "/"
+                        + cfg.pathSpeedBuff.pathBlocks.erodedCoarseDirt + "/"
+                        + cfg.pathSpeedBuff.pathBlocks.erodedSand,
                 "Multipliers: player " + cfg.erosionMultipliers.player + "x | mount "
                         + cfg.erosionMultipliers.mounted + "x | leash " + cfg.erosionMultipliers.leash
                         + "x | free mob " + cfg.erosionMultipliers.freeRoaming + "x"
