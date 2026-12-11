@@ -6,6 +6,7 @@ import milkucha.trmt.erosion.BlockThresholds;
 import milkucha.trmt.erosion.ChunkErosionMap;
 import milkucha.trmt.erosion.ErosionEntry;
 import milkucha.trmt.erosion.ErosionMapManager;
+import milkucha.trmt.erosion.RecoveryVegetation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -107,6 +108,7 @@ public class ErodedDirtBlock extends Block {
             world.setBlock(pos, TRMTBlocks.ERODED_DIRT.defaultBlockState().setValue(FACING, facing).setValue(STAGE, 3).setValue(FROM_DIRT, state.getValue(FROM_DIRT)), Block.UPDATE_ALL);
             manager.removeEntry(pos);
             manager.writeCooldownEntry(pos, TRMTBlocks.ERODED_DIRT, newCooldownTime);
+            RecoveryVegetation.tryRegrow(world, pos, random);
         } else if (block == TRMTBlocks.ERODED_DIRT) {
             int stage = state.getValue(STAGE);
             if (state.getValue(FROM_DIRT) && stage <= 1) {
@@ -118,6 +120,7 @@ public class ErodedDirtBlock extends Block {
                 world.setBlock(pos, state.setValue(STAGE, stage - 1), Block.UPDATE_ALL);
                 manager.removeEntry(pos);
                 manager.writeCooldownEntry(pos, TRMTBlocks.ERODED_DIRT, newCooldownTime);
+                RecoveryVegetation.tryRegrow(world, pos, random);
             } else {
                 // Stage 0 → revert to eroded grass block at its most-eroded stage, preserving rotation.
                 world.setBlock(pos,
@@ -128,6 +131,7 @@ public class ErodedDirtBlock extends Block {
                         Block.UPDATE_ALL);
                 manager.removeEntry(pos);
                 manager.writeCooldownEntry(pos, TRMTBlocks.ERODED_GRASS_BLOCK, newCooldownTime);
+                RecoveryVegetation.tryRegrow(world, pos, random);
             }
         }
     }
