@@ -1,44 +1,40 @@
-# The Roads More Travelled Plus
+# The Roads More Travelled — Minecraft 26.4 Fabric Port
 
-An unofficial community-maintained fork of **[The Roads More Travelled](https://github.com/milkucha/trmt)** by **milkucha**.
+This branch contains a Fabric port of **[The Roads More Travelled](https://github.com/milkucha/trmt)** by **milkucha** for Minecraft 26.4.
 
-This repository takes a different approach to maintaining and extending the original mod: keeping its existing mechanics working on newer Minecraft versions, while exploring optional additions that build on its original idea. It is not a new, unrelated mod, and it is not an official project or release from the original author.
+It is maintained as a compatibility port of the original mod. It is separate from the TRMTPlus development branch; new TRMTPlus mechanics and experimental feature work belong on `26.4-fabric-beta`.
 
-The original project and its creator remain the source of the mod's identity, design, and established features. This fork exists to offer an alternative development path for players who want newer-version support and are interested in further additions.
+## Credits and project identity
 
-## About the original mod
+**The Roads More Travelled was created by milkucha.** The original design, established mechanics, and pre-existing code belong to the original project and its creator. This repository is an unofficial community-maintained port and is not an official release from, or affiliated with, the original author.
 
-The Roads More Travelled makes the landscape respond to how players and certain entities move through it. Repeated travel gradually wears eligible blocks into paths; areas that are no longer used can recover over time. Its existing systems include staged erosion, terrain recovery, path-related movement bonuses, ways to restore worn blocks, configurable behaviour, and multiplayer support.
+For the original project and its development history, visit [milkucha/trmt](https://github.com/milkucha/trmt).
 
-For the original project, its releases, and its development history, visit [milkucha/trmt](https://github.com/milkucha/trmt).
-
-## This fork
-
-The active branch currently targets:
+## Target versions
 
 | Component | Version |
 |---|---|
 | Minecraft | 26.4 |
-| Loader | Fabric |
+| Mod loader | Fabric |
 | Java | 25 or newer |
 | Fabric Loader | 0.20.1 or newer |
 | Fabric API | 0.169.3+26.4 |
 
-This is a compatibility and development branch, not a promise of support for other game versions or mod loaders. The fork may diverge from upstream as compatibility fixes and additional features are developed.
+This branch targets Minecraft 26.4 on Fabric. Other Minecraft versions and mod loaders are not covered by this build.
 
 ## Installation
 
 1. Install Minecraft 26.4 with Fabric Loader.
 2. Install a matching Fabric API build.
-3. Place the fork's JAR in your `mods` folder.
+3. Place the port JAR in your `mods` folder.
 4. For multiplayer, install the same build on the server and connecting clients.
 5. Launch once to generate `config/trmt.json`.
 
-Back up important worlds before testing development builds or removing the mod. To remove the fork while keeping a world, use its conversion command to replace the fork's custom blocks with vanilla equivalents first.
+Back up important worlds before testing development builds or removing the mod. Use the in-game conversion command to replace TRMT custom blocks with vanilla equivalents before removing the mod from an existing world.
 
 ## Configuration and commands
 
-Most existing behaviour is configurable in `config/trmt.json`. The file includes erosion toggles and multipliers, thresholds, recovery timing, permanent stages, vegetation and mob lists, and path-speed settings. It is generated on first launch. Use `/trmt reload-config` after editing it.
+Most behaviour is configurable in `config/trmt.json`. The file is generated on first launch. Use `/trmt reload-config` after editing it.
 
 Operator commands:
 
@@ -56,29 +52,23 @@ Operator commands:
 | `/trmt test-erosion <1-100>` | Increase erosion accumulation for testing |
 | `/trmt test-erosion off` | Restore normal erosion speed |
 
-The test multiplier is server-wide and temporary; it resets when the server stops. It speeds up progress accumulation without skipping stages or changing thresholds.
+The temporary test multiplier resets when the server stops. It speeds up erosion progress accumulation without skipping stages or changing thresholds.
 
 Conversion changes world blocks and cannot be undone. Back up the world before confirming. Quick conversion only visits chunks with saved erosion data, so it may not find custom blocks placed without corresponding data.
 
 Toggle the client-side development HUD with `/trmt-hud`.
 
-## Development and feedback
+## Development
 
-The `26.4-fabric-beta` branch is the active branch for this Minecraft version. Automated builds check compilation and packaging; they do not replace testing in a real world or dedicated server.
+The vanilla port branch is `26.4-fabric-port`. The separate TRMTPlus development branch is `26.4-fabric-beta`.
 
-When reporting an issue, include:
-- Minecraft, Fabric Loader, Fabric API, and fork build versions;
-- singleplayer or dedicated-server context;
-- the relevant `latest.log` or crash report;
-- clear reproduction steps, preferably using a copy of the world.
+Every branch update runs the automated build. A successful build artifact is provided for testing; CI compilation and packaging do not replace testing in a real world or dedicated server.
 
-Ideas for additional mechanics are proposals until they are implemented and documented. Compatibility fixes and reliability of the original systems remain important priorities.
+When reporting an issue, include Minecraft, Fabric Loader, Fabric API, and port build versions, whether the issue occurs in singleplayer or on a dedicated server, and the relevant `latest.log` or crash report.
 
-## Credit and license
+## License and attribution
 
-**The Roads More Travelled was created by milkucha.** The original design, established mechanics, and pre-existing code belong to the original project and its creator. This repository is an unofficial fork with modifications; it is not endorsed by or affiliated with the original author.
-
-This fork contains adapted material from the original project and follows the upstream **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license. See the [license in this repository](LICENSE) and the [original project](https://github.com/milkucha/trmt). Changes should be identified as modifications, and attribution to milkucha should be retained.
+This port contains adapted material from the original project and follows the upstream **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license. See [LICENSE](LICENSE) and the [original project](https://github.com/milkucha/trmt). Changes should be identified as modifications, and attribution to milkucha must be retained.
 
 - Original mod: [The Roads More Travelled — milkucha/trmt](https://github.com/milkucha/trmt)
-- This community fork: [P1K5UP/trmt-plus](https://github.com/P1K5UP/trmt-plus)
+- Community port and maintenance: [P1K5UP/trmt-plus, 26.4-fabric-port](https://github.com/P1K5UP/trmt-plus/tree/26.4-fabric-port)
