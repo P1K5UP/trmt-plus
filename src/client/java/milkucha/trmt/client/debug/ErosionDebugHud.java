@@ -1,14 +1,17 @@
 package milkucha.trmt.client.debug;
 
 import milkucha.trmt.TRMTBlocks;
+import milkucha.trmt.TRMTConfig;
 import milkucha.trmt.TestLog;
 import milkucha.trmt.block.ErodedGrassBlock;
+import milkucha.trmt.block.ErodedDirtBlock;
 import milkucha.trmt.block.ErodedSandBlock;
 import milkucha.trmt.client.TRMTClientConfig;
 import milkucha.trmt.client.network.ClientErosionCache;
 import milkucha.trmt.erosion.BlockThresholds;
 import milkucha.trmt.network.HudStatePayload;
 import milkucha.trmt.path.PathSpeedBuff;
+import milkucha.trmt.path.PathDetector;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
@@ -30,6 +33,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 import java.util.List;
@@ -136,6 +140,77 @@ public class ErosionDebugHud {
             final int logged = buffPercent;
             TestLog.line(() -> "client-hud-buff value=" + logged);
         }
+
+        renderDiagnostics(context, world, center, tr, x0, y0, lineHeight, buffPercent, riding);
+    }
+
+
+    /**
+     * Expanded live diagnostics for the TRMTPlus systems. Kept client-side: block state and
+     * synced erosion entries are already available here, so this adds no per-frame server traffic.
+     */
+    private static void renderDiagnostics(GuiGraphicsExtractor context, ClientLevel world,
+                                          BlockPos center, Font font, int x, int y,
+                                          int lineHeight, int buffPercent, boolean riding) {
+        TRMTConfig cfg = TRMTConfig.get();
+        BlockState state = world.getBlockState(center);
+        ClientErosionCache.Entry entry = getEntry(center);
+        long now = world.getGameTime();
+        long age = entry != null ? Math.max(0L, now - entry.lastTouchedGameTime) : -1L;
+        long timeout = resolveTimeout(state, entry);
+        boolean permanent = BlockThresholds.isPermanentStage(state);
+        boolean isolated = timeout >= 0 && isIsolatedClient(world, center);
+        long effectiveTimeout = isolated ? timeout / 2 : timeout;
+        long remaining = entry != null && effectiveTimeout >= 0
+                ? Math.max(0L, effectiveTimeout - age) : -1L;
+        float progress = entry != null && entry.threshold > 0f
+                ? Math.min(100f, entry.walkedOnCount / entry.threshold * 100f) : 0f;
+
+        PathDetector.PathWeights weights = new PathDetector.PathWeights(cfg.pathSpeedBuff.pathBlocks);
+        PathDetector.PathSample sample = PathDetector.sample(world, clientFeetPos(center), weights);
+        float density = sample.density();
+        int expectedTier = density >= 0.6f
+                ? PathDetector.baselineTier(sample.avgDepth(), cfg.pathSpeedBuff) : 0;
+
+        int line = 0;
+        int panelY = MARGIN;
+        String[] diagnostics = {
+                "TRMT+ DEBUG  |  " + world.dimension().identifier(),
+                "Block: " + BuiltInRegistries.BLOCK.getKey(state.getBlock())
+                        + "  [" + center.getX() + " " + center.getY() + " " + center.getZ() + "]",
+                "Entry: " + (entry == null ? "none" : "stage " + entry.stage
+                        + "  " + String.format(java.util.Locale.ROOT, "%.1f/%.1f (%.1f%%)",
+                        entry.walkedOnCount, entry.threshold, progress)),
+                "Last touched: " + (age < 0 ? "-" : age + " ticks ago"),
+                "Recovery: " + (timeout < 0 ? "n/a" : permanent ? "permanent"
+                        : "timeout " + effectiveTimeout + "t, due in " + remaining + "t"
+                        + (isolated ? " (isolated)" : "")),
+                "Erosion: grass " + cfg.erosion.grassEnabled + " | dirt " + cfg.erosion.dirtEnabled
+                        + " | sand " + cfg.erosion.sandEnabled + " | snow " + cfg.erosion.snowEnabled,
+                "Recovery toggles: grass " + cfg.deErosion.grassEnabled + " | dirt "
+                        + cfg.deErosion.dirtEnabled + " | sand " + cfg.deErosion.sandEnabled,
+                "Regrowth: " + String.format(java.util.Locale.ROOT, "%.1f%%", cfg.recoveryVegetationChance * 100f)
+                        + " | edge bias " + cfg.recoveryVegetationEdgeBias,
+                "Path sample: " + sample.count() + "/9 density=" + String.format(java.util.Locale.ROOT, "%.2f", density)
+                        + " depth=" + String.format(java.util.Locale.ROOT, "%.2f", sample.avgDepth()),
+                "Path buff: " + (cfg.pathSpeedBuff.enabled ? "enabled" : "disabled")
+                        + " | expected tier " + expectedTier + " | actual " + buffPercent + "%"
+                        + (riding ? " (mount)" : ""),
+                "Path gates: enter 0.60 / keep 0.45 | tier depth "
+                        + cfg.pathSpeedBuff.tier2MinDepth + " / " + cfg.pathSpeedBuff.tier3MinDepth,
+                "Multipliers: player " + cfg.erosionMultipliers.player + "x | mount "
+                        + cfg.erosionMultipliers.mounted + "x | leash " + cfg.erosionMultipliers.leash
+                        + "x | free mob " + cfg.erosionMultipliers.freeRoaming + "x"
+        };
+        for (String text : diagnostics) {
+            context.text(font, text, x, panelY + line * lineHeight, TEXT_COLOR, true);
+            line++;
+        }
+    }
+
+    private static BlockPos clientFeetPos(BlockPos groundPos) {
+        // PathDetector expects the floor of the entity position, not the block beneath its feet.
+        return groundPos.above();
     }
 
     private static void renderCell(GuiGraphicsExtractor context, ClientLevel world,
