@@ -6,7 +6,7 @@
 
 **This repository is an unofficial compatibility modification of [The Roads More Travelled](https://github.com/milkucha/trmt), originally created by milkucha.** It exists to adapt the original project for Minecraft 26.4 on Fabric. It is not a replacement, continuation, or attempt to supersede the original project; all credit for the original mod, its ideas, design, and existing features belongs to milkucha. Please visit and support the [original project](https://github.com/milkucha/trmt).
 
-This beta branch is focused on getting the existing mod running on Minecraft 26.4. It does not aim to introduce new gameplay features. The planned additions for more terrain types and abandoned-road progression are intentionally out of scope for this port.
+This beta branch is focused on getting the existing mod running on Minecraft 26.4. It also aims to add new fitting features to the mod, making it a more unique and pleasant experience.
 
 ## About TMRT Plus
 
