@@ -20,12 +20,13 @@ import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
-import com.mojang.brigadier.arguments.FloatArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import org.slf4j.Logger;
@@ -115,16 +116,16 @@ public class TRMT implements ModInitializer {
 							return 1;
 						})
 						.then(Commands.literal("test-erosion")
-								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+								.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 								.executes(ctx -> {
 									ctx.getSource().sendSuccess(() -> Component.literal(
 											"[TRMT] Test erosion boost: " + TEST_EROSION_MULTIPLIER
 											+ "x. Use /trmt test-erosion <1-100> to change it, or /trmt test-erosion off to restore normal speed."), false);
 									return 1;
 								})
-								.then(Commands.argument("multiplier", FloatArgumentType.floatArg(1.0f, 100.0f))
+								.then(Commands.argument("multiplier", FloatArgument.floatArg(1.0f, 100.0f))
 									.executes(ctx -> {
-										TEST_EROSION_MULTIPLIER = FloatArgumentType.getFloat(ctx, "multiplier");
+										TEST_EROSION_MULTIPLIER = FloatArgument.getFloat(ctx, "multiplier");
 										float value = TEST_EROSION_MULTIPLIER;
 										ctx.getSource().sendSuccess(() -> Component.literal(
 												"[TRMT] Test erosion boost set to " + value + "x. Walk over blocks to build erosion faster."), true);
@@ -138,7 +139,7 @@ public class TRMT implements ModInitializer {
 										return 1;
 									})))
 						.then(Commands.literal("reload-config")
-								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+								.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 								.executes(ctx -> {
 									if (TRMTConfig.load(true) == TRMTConfig.LoadResult.INVALID) {
 										ctx.getSource().sendFailure(Component.literal("[TRMT] trmt.json is not valid JSON, so nothing was reloaded: the previous settings are still in use. "
@@ -152,7 +153,7 @@ public class TRMT implements ModInitializer {
 						// Default: scan every generated chunk. "quick": only chunks with stored erosion data.
 						// "full" is kept as an alias of the default so older instructions still work.
 						.then(Commands.literal("convert-to-vanilla")
-								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+								.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 								.executes(ctx -> { VanillaConversion.preview(ctx.getSource(), true); return 1; })
 								.then(Commands.literal("confirm")
 										.executes(ctx -> { VanillaConversion.start(ctx.getSource(), true); return 1; }))
@@ -167,7 +168,7 @@ public class TRMT implements ModInitializer {
 								.then(Commands.literal("cancel")
 										.executes(ctx -> { VanillaConversion.cancel(ctx.getSource()); return 1; })))
 						.then(Commands.literal("eroded-chunks")
-								.requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+								.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 								.executes(ctx -> {
 									// Each dimension has its own erosion data; report each one with its own loaded-chunk check.
 									boolean any = false;
